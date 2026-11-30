@@ -1,0 +1,6 @@
+{
+  "name": "shipping-quote-demo",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/shipping.test.mjs" }
+}
