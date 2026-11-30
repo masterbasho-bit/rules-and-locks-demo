@@ -1,0 +1,18 @@
+{
+  "noFindings": false,
+  "findings": [
+    {
+      "line": 5,
+      "severity": "MAJOR",
+      "header": "### [MAJOR] Digital items can incorrectly waive shipping",
+      "evidence": [
+        {
+          "status": "verified",
+          "path": "src/shipping-quote.mjs",
+          "commit": "d123d68b058b3dc64266e92f67a5b516419041c3"
+        }
+      ]
+    }
+  ],
+  "sha256": "a7ad3e6a1d3582247670c16631cbff4623b0451bf3c67cec2d40919d83fb3d7c"
+}

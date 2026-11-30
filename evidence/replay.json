@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "check": {
+    "id": "mixed-cart-charges-standard-shipping",
+    "path": "test/mixed-cart-check.mjs",
+    "sha256": "8700942d7db08e7b685c30d1f71af0da3ffd2870ae0358711310f080149027b9"
+  },
+  "source": "src/shipping-quote.mjs",
+  "dependencies": [
+    "package.json",
+    "src/cart-totals.mjs",
+    "src/shipping-policy.mjs"
+  ],
+  "changedDependencies": [],
+  "toolchain": {
+    "node": "v24.14.1",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "verified": true,
+  "cases": [
+    {
+      "role": "buggy",
+      "commit": "d123d68b058b3dc64266e92f67a5b516419041c3",
+      "expected": "expected-failure",
+      "sourceSha256": "dd474660cc1ef77782c2bf7ab8f9ae215cbf7ea2fa54e8c440580b53011a9bff",
+      "inputs": {
+        "package.json": "129866a55176e4bf6724bec3ebc5f93aa1e5d8f4f0e6bed81eda391c9e42400b",
+        "src/cart-totals.mjs": "3afbc7f211c10c5404a3b4947bc88b02727ed96db0f8ca26445bd75727bfe8d3",
+        "src/shipping-policy.mjs": "55ec2b0f0bd069e054869e4b039c2222c186eacdb21019627d8468add4af3049",
+        "src/shipping-quote.mjs": "dd474660cc1ef77782c2bf7ab8f9ae215cbf7ea2fa54e8c440580b53011a9bff"
+      },
+      "observed": "expected-failure"
+    },
+    {
+      "role": "fixed",
+      "commit": "b0c779d189c88580eb12d511abbf2b7e8df30193",
+      "expected": "pass",
+      "sourceSha256": "9a1a81397a23f594fbd0107c53f576753bf75d44b3b53d6c057fd72729f92c75",
+      "inputs": {
+        "package.json": "129866a55176e4bf6724bec3ebc5f93aa1e5d8f4f0e6bed81eda391c9e42400b",
+        "src/cart-totals.mjs": "3afbc7f211c10c5404a3b4947bc88b02727ed96db0f8ca26445bd75727bfe8d3",
+        "src/shipping-policy.mjs": "55ec2b0f0bd069e054869e4b039c2222c186eacdb21019627d8468add4af3049",
+        "src/shipping-quote.mjs": "9a1a81397a23f594fbd0107c53f576753bf75d44b3b53d6c057fd72729f92c75"
+      },
+      "observed": "pass"
+    },
+    {
+      "role": "recurrence",
+      "commit": "3792e93cf44921e12e8338b498248dbd0e9028ac",
+      "expected": "expected-failure",
+      "sourceSha256": "dd474660cc1ef77782c2bf7ab8f9ae215cbf7ea2fa54e8c440580b53011a9bff",
+      "inputs": {
+        "package.json": "129866a55176e4bf6724bec3ebc5f93aa1e5d8f4f0e6bed81eda391c9e42400b",
+        "src/cart-totals.mjs": "3afbc7f211c10c5404a3b4947bc88b02727ed96db0f8ca26445bd75727bfe8d3",
+        "src/shipping-policy.mjs": "55ec2b0f0bd069e054869e4b039c2222c186eacdb21019627d8468add4af3049",
+        "src/shipping-quote.mjs": "dd474660cc1ef77782c2bf7ab8f9ae215cbf7ea2fa54e8c440580b53011a9bff"
+      },
+      "observed": "expected-failure"
+    }
+  ]
+}
