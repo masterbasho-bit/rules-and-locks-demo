@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "check": {
+    "id": "mixed-cart-charges-standard-shipping",
+    "path": "test/mixed-cart-check.mjs"
+  },
+  "source": "src/shipping-quote.mjs",
+  "dependencies": [
+    "package.json",
+    "src/cart-totals.mjs",
+    "src/shipping-policy.mjs"
+  ],
+  "revisions": {
+    "buggy": "d123d68b058b3dc64266e92f67a5b516419041c3",
+    "fixed": "b0c779d189c88580eb12d511abbf2b7e8df30193",
+    "recurrence": "3792e93cf44921e12e8338b498248dbd0e9028ac"
+  }
+}

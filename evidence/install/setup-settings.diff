@@ -1,0 +1,197 @@
+diff --git a/.claude/kit.config.json b/.claude/kit.config.json
+new file mode 100644
+index 0000000..95b71ea
+--- /dev/null
++++ b/.claude/kit.config.json
+@@ -0,0 +1,85 @@
++{
++  "schemaVersion": 1,
++  "protectedBranches": [
++    "main"
++  ],
++  "guard": {
++    "blockedCommands": [
++      {
++        "name": "rm",
++        "message": "deleting with rm can't be undone. Use a recoverable delete instead (`trash` where it's installed, or move it into a folder you can empty later), or ask the user to run it."
++      }
++    ],
++    "blockAmend": true,
++    "blockForcePush": true,
++    "requirePrepushRecord": true
++  },
++  "prepush": {
++    "steps": [
++      {
++        "name": "Project tests",
++        "run": "npm test"
++      },
++      {
++        "name": "Lessons",
++        "run": "node --test .kit/runtime/tests/lessons.test.mjs"
++      }
++    ],
++    "dirtyPaths": [
++      "."
++    ],
++    "dirtyExclude": []
++  },
++  "stability": {
++    "steps": [],
++    "reminderMaxAgeHours": 12
++  },
++  "review": {
++    "sizes": {
++      "trivial": 3,
++      "smallFiles": 2,
++      "smallLines": 50,
++      "mediumFiles": 5
++    },
++    "priorities": [
++      "security",
++      "correctness",
++      "data integrity",
++      "performance",
++      "maintainability",
++      "accessibility"
++    ]
++  },
++  "tiers": [
++    {
++      "tier": 1,
++      "model": "the most capable model",
++      "when": "new architecture, unexplained bugs, irreversible changes"
++    },
++    {
++      "tier": 2,
++      "model": "the standard model",
++      "when": "features, bugs, prompts, auth and save paths"
++    },
++    {
++      "tier": 3,
++      "model": "the fast model",
++      "when": "search, read-only checks, mechanical edits"
++    }
++  ],
++  "lessons": {
++    "claudeMd": "CLAUDE.md",
++    "indexHeading": "Lessons index",
++    "dir": ".claude/rules/lessons",
++    "files": {},
++    "minCount": 0,
++    "claudeMdBudgetBytes": 40000,
++    "mustLoad": {},
++    "requiredSkills": [
++      "rl-review",
++      "rl-handoff",
++      "rl-stability",
++      "rl-lesson"
++    ]
++  }
++}
+diff --git a/.claude/settings.json b/.claude/settings.json
+index 5cc8c1c..f11ae4c 100644
+--- a/.claude/settings.json
++++ b/.claude/settings.json
+@@ -1,3 +1,49 @@
+ {
+-  "permissions": { "deny": ["Edit(/ops-notes.txt)"] }
++  "permissions": {
++    "deny": [
++      "Edit(/ops-notes.txt)",
++      "Edit(/.kit/**)",
++      "Edit(/.claude/settings.json)",
++      "Edit(/.claude/kit.config.json)",
++      "Edit(/.claude/skills/rl-review/**)",
++      "Edit(/.claude/skills/rl-handoff/**)",
++      "Edit(/.claude/skills/rl-stability/**)",
++      "Edit(/.claude/skills/rl-lesson/**)"
++    ]
++  },
++  "hooks": {
++    "PreToolUse": [
++      {
++        "matcher": "Bash|PowerShell",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/.kit/runtime/hooks/guard-bash.mjs"
++            ],
++            "timeout": 15,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "Stop": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/.kit/runtime/hooks/stop-reminder.mjs"
++            ],
++            "timeout": 15
++          }
++        ]
++      }
++    ]
++  },
++  "env": {
++    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "0"
++  }
+ }
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..f881f16
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,45 @@
++# validation
++
++<!-- kit:start (dev system section; keep the markers) -->
++## How we work
++
++**Before every push to a protected branch** (`protectedBranches` in
++`.claude/kit.config.json`):
++1. Review the change, sized to it: `/rl-review`.
++2. Run the pre-push check: `node .kit/runtime/kit.mjs prepush`. The Bash
++   guard refuses the pushes it can see of a commit without a pass.
++3. Second-vendor review of the exact commit: `/rl-handoff`. Answer every
++   finding in RESPONSE.md (fixed with a commit, or dismissed with evidence).
++4. Give the user the rundown and a recommendation. Push only after their
++   go-ahead, in a Bash call that is exactly this and nothing else (full
++   40-character sha, remote `origin`, no options):
++   `git push origin <sha>:refs/heads/<branch>`. For another worktree or
++   repo, `cd` there in an earlier call first. The guard refuses the other
++   push forms it can see; don't push any other way (scripts, aliases, tools).
++
++**After every push**: `/rl-stability`, then
++`node .kit/runtime/kit.mjs mark-stable <sha>`. The Stop hook reminds you.
++
++**After fixing a bug that could recur**: `/rl-lesson`.
++
++**Guard rules** (a hook enforces the forms it can see; it's mistake prevention, not a sandbox, so follow the rules even where it can't see):
++no `rm` (use `trash`, or move files into a folder to empty later), no `git commit --amend`, no force pushes, no push
++in any form but the one above, no git aliases (built-in git commands only). Don't edit
++`.kit/`, `.claude/settings.json` or `.claude/kit.config.json` to get round a
++block: tell the user what was blocked and why.
++
++### Model tiers
++
++| Tier | Model | When |
++|---|---|---|
++| 1 | the most capable model | new architecture, unexplained bugs, irreversible changes |
++| 2 | the standard model | features, bugs, prompts, auth and save paths |
++| 3 | the fast model | search, read-only checks, mechanical edits |
++
++Pick the tier by risk, not habit. Subagents get the tier their task needs.
++<!-- kit:end -->
++
++## Lessons index
++
++One line per lesson: the rule, then the tag of the file holding its full
++text in `.claude/rules/lessons/`. Numbers are permanent.

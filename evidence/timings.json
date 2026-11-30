@@ -1,0 +1,18 @@
+{
+  "scope": "One local macOS run. Elapsed command times measured with a monotonic clock. They exclude design, writing and inspecting the assertion, handoff preparation, Git commits and human approval time.",
+  "codex_cli_review_seconds": 26.928,
+  "initial_review_without_policy_seconds": 30.866,
+  "command_seconds": {
+    "setup_seconds": 1.848,
+    "removal_preview_and_apply_seconds": 7.212,
+    "quote-check_seconds": 0.11,
+    "replay-preview_seconds": 0.513,
+    "replay_seconds": 0.946,
+    "replay-link_seconds": 0.902,
+    "link-current_seconds": 0.752,
+    "link-stale_seconds": 0.764,
+    "link-unrelated_seconds": 0.784
+  },
+  "guided_verification_subtotal_seconds": 4.771,
+  "selected_workflow_steps_total_seconds": 40.759
+}

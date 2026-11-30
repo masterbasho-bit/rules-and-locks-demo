@@ -1,0 +1,1 @@
+{"schemaVersion":1,"commit":"8d45c90769c3c3342906afeedeaf1016eca9f9d7","ready":false,"lesson":{"status":"current"},"finding":{"status":"accepted"},"check":{"status":"stale","reason":"The application source or a declared replay dependency changed after the verified replay."}}
