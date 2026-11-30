@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "protectedBranches": [
+    "main"
+  ],
+  "guard": {
+    "blockedCommands": [
+      {
+        "name": "rm",
+        "message": "deleting with rm can't be undone. Use a recoverable delete instead (`trash` where it's installed, or move it into a folder you can empty later), or ask the user to run it."
+      }
+    ],
+    "blockAmend": true,
+    "blockForcePush": true,
+    "requirePrepushRecord": true
+  },
+  "prepush": {
+    "steps": [
+      {
+        "name": "Project tests",
+        "run": "npm test"
+      },
+      {
+        "name": "Lessons",
+        "run": "node --test .kit/runtime/tests/lessons.test.mjs"
+      },
+      {
+        "name": "Mixed-cart shipping regression",
+        "run": "node test/mixed-cart-check.mjs src/shipping-quote.mjs"
+      }
+    ],
+    "dirtyPaths": [
+      "."
+    ],
+    "dirtyExclude": []
+  },
+  "stability": {
+    "steps": [],
+    "reminderMaxAgeHours": 12
+  },
+  "review": {
+    "sizes": {
+      "trivial": 3,
+      "smallFiles": 2,
+      "smallLines": 50,
+      "mediumFiles": 5
+    },
+    "priorities": [
+      "security",
+      "correctness",
+      "data integrity",
+      "performance",
+      "maintainability",
+      "accessibility"
+    ]
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "model": "the most capable model",
+      "when": "new architecture, unexplained bugs, irreversible changes"
+    },
+    {
+      "tier": 2,
+      "model": "the standard model",
+      "when": "features, bugs, prompts, auth and save paths"
+    },
+    {
+      "tier": 3,
+      "model": "the fast model",
+      "when": "search, read-only checks, mechanical edits"
+    }
+  ],
+  "lessons": {
+    "claudeMd": "CLAUDE.md",
+    "indexHeading": "Lessons index",
+    "dir": ".claude/rules/lessons",
+    "files": {
+      "mixed-cart-shipping": "mixed-cart-shipping"
+    },
+    "minCount": 0,
+    "claudeMdBudgetBytes": 40000,
+    "mustLoad": {},
+    "requiredSkills": [
+      "rl-review",
+      "rl-handoff",
+      "rl-stability",
+      "rl-lesson"
+    ]
+  }
+}

@@ -16,3 +16,11 @@ test('does not charge shipping for a digital-only cart', () => {
   assert.deepEqual(shippingQuote([{ unitCents: 6000, quantity: 1, physical: false }]),
     { subtotalCents: 6000, shippingCents: 0 });
 });
+
+test('digital items do not qualify physical merchandise for free shipping', () => {
+  const lines = [
+    { unitCents: 4200, quantity: 1, physical: true },
+    { unitCents: 800, quantity: 1, physical: false },
+  ];
+  assert.deepEqual(shippingQuote(lines), { subtotalCents: 5000, shippingCents: 795 });
+});
