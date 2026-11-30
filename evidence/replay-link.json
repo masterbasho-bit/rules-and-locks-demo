@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "mixed-cart-shipping",
+    "revision": "79ff8e3ea22642fcbe449ba234ff0ce9a1755263",
+    "scopes": [
+      "src/shipping-quote.mjs"
+    ]
+  },
+  "finding": {
+    "target": "d123d68b058b3dc64266e92f67a5b516419041c3",
+    "base": "81c42ad3e056ccd1b0f57483227821cb66478c0e",
+    "report": "evidence/REVIEW-codex.md",
+    "sha256": "a7ad3e6a1d3582247670c16631cbff4623b0451bf3c67cec2d40919d83fb3d7c",
+    "line": 5,
+    "disposition": "accepted"
+  },
+  "check": {
+    "name": "Mixed-cart shipping regression",
+    "id": "mixed-cart-charges-standard-shipping",
+    "path": "test/mixed-cart-check.mjs",
+    "source": "src/shipping-quote.mjs",
+    "dependencies": [
+      "package.json",
+      "src/cart-totals.mjs",
+      "src/shipping-policy.mjs"
+    ],
+    "receipt": "evidence/replay.json",
+    "sha256": "f2fdf696f8449c9e77a438154573a65fdc18b37115f38ae39891cdcca9e430e7"
+  }
+}
