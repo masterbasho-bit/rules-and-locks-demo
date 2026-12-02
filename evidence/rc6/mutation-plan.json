@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "check": {
+    "id": "threshold",
+    "path": "test/boundary.mjs"
+  },
+  "source": "src/eligibility.mjs",
+  "dependencies": [],
+  "revisions": {
+    "buggy": "ac3c49a7cb3bea190b9e50c9869691c3065cb587",
+    "fixed": "71185db0809f499f417d168410c358954e782704",
+    "recurrence": "ff0fdf4ee25c8cd03010b2e7845f82f33cd6e954"
+  }
+}

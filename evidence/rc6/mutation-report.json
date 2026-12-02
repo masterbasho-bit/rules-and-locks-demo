@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "mutation-report",
+  "advisory": false,
+  "source": "src/eligibility.mjs",
+  "base": "ac3c49a7cb3bea190b9e50c9869691c3065cb587",
+  "fixed": "71185db0809f499f417d168410c358954e782704",
+  "check": {
+    "id": "threshold",
+    "path": "test/boundary.mjs",
+    "sha256": "8003de40f05bbcb25f1ba7b365ba48fbdd39ea32d393443e1f110a2804b5f699"
+  },
+  "toolchain": {
+    "node": "v22.23.5",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "baseline": {
+    "schemaVersion": 2,
+    "check": {
+      "id": "threshold",
+      "path": "test/boundary.mjs",
+      "sha256": "8003de40f05bbcb25f1ba7b365ba48fbdd39ea32d393443e1f110a2804b5f699"
+    },
+    "source": "src/eligibility.mjs",
+    "dependencies": [],
+    "changedDependencies": [],
+    "toolchain": {
+      "node": "v22.23.5",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    "verified": true,
+    "cases": [
+      {
+        "role": "buggy",
+        "commit": "ac3c49a7cb3bea190b9e50c9869691c3065cb587",
+        "expected": "expected-failure",
+        "sourceSha256": "2b72538e7a7b94089a65997f3b51360d3f7d1269e178c374fd056869b99fd27f",
+        "inputs": {
+          "src/eligibility.mjs": "2b72538e7a7b94089a65997f3b51360d3f7d1269e178c374fd056869b99fd27f"
+        },
+        "observed": "expected-failure"
+      },
+      {
+        "role": "fixed",
+        "commit": "71185db0809f499f417d168410c358954e782704",
+        "expected": "pass",
+        "sourceSha256": "835f52900402874df641c9de34b03729134a645bc39cdfba4436d1a88a298cbb",
+        "inputs": {
+          "src/eligibility.mjs": "835f52900402874df641c9de34b03729134a645bc39cdfba4436d1a88a298cbb"
+        },
+        "observed": "pass"
+      },
+      {
+        "role": "recurrence",
+        "commit": "ff0fdf4ee25c8cd03010b2e7845f82f33cd6e954",
+        "expected": "expected-failure",
+        "sourceSha256": "2b72538e7a7b94089a65997f3b51360d3f7d1269e178c374fd056869b99fd27f",
+        "inputs": {
+          "src/eligibility.mjs": "2b72538e7a7b94089a65997f3b51360d3f7d1269e178c374fd056869b99fd27f"
+        },
+        "observed": "expected-failure"
+      }
+    ]
+  },
+  "changedLines": [
+    {
+      "start": 2,
+      "end": 2
+    }
+  ],
+  "mutations": [
+    {
+      "line": 2,
+      "column": 24,
+      "original": "&&",
+      "replacement": "||",
+      "sourceSha256": "2b72538e7a7b94089a65997f3b51360d3f7d1269e178c374fd056869b99fd27f",
+      "observed": "expected-failure",
+      "status": "caught"
+    }
+  ],
+  "limit": 8,
+  "truncated": false,
+  "status": "tested",
+  "gate": "passed"
+}
